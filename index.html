@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyWays Airlines</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="brand">✈️ SkyWays Airlines</div>
+    <nav class="nav"></nav>
+  </header>
+
+  <!-- Main content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Your Journey Begins Above the Clouds</h1>
+        <p class="tagline">
+          Where every journey feels first class. Fast booking • Safe flights • Local pride
+        </p>
+        <div class="hero-ctas">
+          <a href="booking.html">
+            <button id="bookNowBtn" class="btn primary">Book Now</button>
+          </a>
+          <a href="#destinations" class="btn ghost">Featured</a>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <img src="assets/images/hero-image.png" alt="Hero Image" />
+      </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="section destinations">
+      <h2>Featured Destinations — Philippines</h2>
+
+      <div class="grid">
+        <div class="card" data-id="palawan">
+          <img src="assets/images/palawan.jpg" alt="Palawan (El Nido & Coron)" />
+          <div class="card-body">
+            <h3>Palawan</h3>
+            <p>El Nido & Coron</p>
+          </div>
+        </div>
+
+        <div class="card" data-id="boracay">
+          <img src="assets/images/boracay.jpg" alt="Boracay" />
+          <div class="card-body">
+            <h3>Boracay</h3>
+            <p>White sand beaches & nightlife</p>
+          </div>
+        </div>
+
+        <div class="card" data-id="chocolate">
+          <img src="assets/images/chocolate-hills.jpg" alt="Chocolate Hills, Bohol" />
+          <div class="card-body">
+            <h3>Chocolate Hills</h3>
+            <p>Bohol — geology & tarsiers</p>
+          </div>
+        </div>
+
+        <div class="card" data-id="taal">
+          <img src="assets/images/taal.jpg" alt="Taal Volcano, Batangas" />
+          <div class="card-body">
+            <h3>Taal Volcano</h3>
+            <p>Batangas — crater-in-lake experience</p>
+          </div>
+        </div>
+
+        <div class="card" data-id="vigan">
+          <img src="assets/images/vigan.jpg" alt="Vigan, Ilocos Sur" />
+          <div class="card-body">
+            <h3>Vigan</h3>
+            <p>Spanish-era cobblestone streets</p>
+          </div>
+        </div>
+
+        <div class="card" data-id="cebu">
+          <img src="assets/images/cebu.jpg" alt="Cebu" />
+          <div class="card-body">
+            <h3>Cebu</h3>
+            <p>Beaches, diving, and history</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>France Adolf P. Borja and Jc Villarico © 2025 SkyWays Airlines</p>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-actions">
+          <a href="booking.html" class="btn primary">Book Now</a>
+          <button id="modalCloseBtn" class="btn ghost">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Script -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWays Airlines - Book Your Flight</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .booking-page {
+            background-color: #f0f4f8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .booking-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Header for booking page */
+        .booking-header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-header h1 {
+            color: #2563eb;
+            margin: 0;
+        }
+
+        .home-btn {
+            background: #64748b;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .home-btn:hover {
+            background: #475569;
+        }
+
+        /* Progress Steps */
+        .progress-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .step-number.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .step-number.completed {
+            background: #10b981;
+            color: white;
+        }
+
+        .step-label {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .step-label.active {
+            color: #2563eb;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 22px;
+            left: calc(50% + 22px);
+            right: calc(-50% + 22px);
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .step:last-child .step-line {
+            display: none;
+        }
+
+        /* Content Card */
+        .content-card {
+            background: white;
+            border-radius: 10px;
+            padding: 35px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .content-card.active {
+            display: block;
+        }
+
+        .content-card h2 {
+            color: #1e293b;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Trip Toggle */
+        .trip-toggle {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .trip-option {
+            flex: 1;
+            padding: 12px;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .trip-option:hover {
+            background: #e2e8f0;
+        }
+
+        .trip-option.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        /* Flight Cards */
+        .flight-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            background: white;
+        }
+
+        .flight-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 2px 8px rgba(37,99,235,0.2);
+        }
+
+        .flight-card.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .flight-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        .flight-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .flight-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .flight-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* Passenger Card */
+        .passenger-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8fafc;
+        }
+
+        .passenger-card h3 {
+            color: #1e293b;
+            margin-bottom: 20px;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .summary-box h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        .total-price {
+            font-size: 26px;
+            font-weight: bold;
+            color: #2563eb;
+            text-align: right;
+            margin-top: 15px;
+        }
+
+        /* Success Section */
+        .success-content {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .success-content h2 {
+            color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        .success-content p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .booking-ref {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 16px;
+            color: #1e293b;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .flight-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="booking-page">
+    <div class="booking-container">
+        <!-- Header -->
+        <div class="booking-header">
+            <h1>✈️ SkyWays Airlines - Booking</h1>
+            <a href="index.html" class="home-btn">← Return to Main Page</a>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Home</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number active">2</div>
+                    <div class="step-label active">Booking</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Flights</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Passengers</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-label">Summary</div>
+                    <div class="step-line"></div>
+                </div>
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-label">Success</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Section -->
+        <div class="content-card active" id="home-section">
+            <h2>Welcome to Flight Booking</h2>
+            <p style="color: #64748b; margin-bottom: 30px; line-height: 1.6;">
+                Start your journey with SkyWays Airlines. Select your destination and travel dates to find the perfect flight for you.
+            </p>
+            <button class="btn btn-primary" onclick="goToStep(1)">Start Booking</button>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="content-card" id="booking-section">
+            <h2>Flight Details</h2>
+            
+            <div class="trip-toggle">
+                <div class="trip-option active" onclick="selectTripType('roundtrip')">Round Trip</div>
+                <div class="trip-option" onclick="selectTripType('oneway')">One Way</div>
+            </div>
+
+            <form id="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>From</label>
+                        <select id="origin" required>
+                            <option value="">Select Origin</option>
+                            <option value="MNL">Manila (MNL)</option>
+                            <option value="CEB">Cebu (CEB)</option>
+                            <option value="DVO">Davao (DVO)</option>
+                            <option value="ILO">Iloilo (ILO)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>To</label>
+                        <select id="destination" required>
+                            <option value="">Select Destination</option>
+                            <option value="MNL">Manila (MNL)</option>
+                            <option value="CEB">Cebu (CEB)</option>
+                            <option value="DVO">Davao (DVO)</option>
+                            <option value="ILO">Iloilo (ILO)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Departure Date</label>
+                        <input type="date" id="depart-date" required>
+                    </div>
+                    <div class="form-group" id="return-date-group">
+                        <label>Return Date</label>
+                        <input type="date" id="return-date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Number of Passengers (1-9)</label>
+                    <input type="number" id="passengers" min="1" max="9" value="1" required>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(0)">Back</button>
+                    <button type="submit" class="btn btn-primary">Search Flights</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Flights Section -->
+        <div class="content-card" id="flights-section">
+            <h2>Available Flights</h2>
+            <div id="flights-list"></div>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToStep(1)">Back</button>
+                <button class="btn btn-primary" onclick="proceedToPassengers()">Continue</button>
+            </div>
+        </div>
+
+        <!-- Passengers Section -->
+        <div class="content-card" id="passengers-section">
+            <h2>Passenger Information</h2>
+            <form id="passengers-form">
+                <div id="passengers-container"></div>
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Back</button>
+                    <button type="submit" class="btn btn-primary">Continue</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Summary Section -->
+        <div class="content-card" id="summary-section">
+            <h2>Booking Summary</h2>
+            <div id="summary-content"></div>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="goToStep(3)">Back</button>
+                <button class="btn btn-primary" onclick="confirmBooking()">Confirm Booking</button>
+            </div>
+        </div>
+
+        <!-- Success Section -->
+        <div class="content-card" id="success-section">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h2>Booking Successful!</h2>
+                <p>Your flight has been booked successfully. A confirmation has been sent to your email.</p>
+                <div class="booking-ref">
+                    <strong>Booking Reference:</strong> <span id="ref-number"></span>
+                </div>
+                <button class="btn btn-primary" onclick="location.reload()">Book Another Flight</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="assets/js/booking.js"></script>
+</body>
+</html>
